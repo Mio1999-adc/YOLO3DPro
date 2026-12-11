@@ -1,0 +1,12 @@
+distance_threshold: 0.15
+coverage_radius: 0.15
+ambiguity_margin: 0.02
+descriptor:
+  radius: 0.2
+  min_neighbors: 3
+  max_neighbors: 32
+  knn_fallback: true
+density_weight: 0.03
+spacing_weight: 0.03
+shape_weight: 0.05
+normal_weight: 0.05

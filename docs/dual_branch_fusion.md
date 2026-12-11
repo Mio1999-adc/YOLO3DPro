@@ -1,0 +1,7 @@
+# Validity-aware fusion prototype
+
+`yolo_pro3d.fusion.policy.fuse` supports learned-only, analytical-only, fixed-weight and heuristic-confidence modes. A configurable single-branch fallback is labeled `DEGRADED`. Both unavailable branches, rejected alignment, zero confidence and configured excessive disagreement cause abstention. Analytical intervals are preserved and are not treated as point estimates or used to clamp fused values.
+
+The learned and analytical adapters require matching sample/component IDs, alignment mode and status, frame, units and SHA-256 fingerprints of the exact aligned-scene JSON and NPZ. Assumption-based SD-DPM values are explicitly invalid for fusion until their correctness gate passes. Heuristic confidence inputs are not calibrated probabilities. The observation heuristic is `min(point_count / 100, 1)` and the analytical heuristic is matching confidence times one minus interval width. These engineering defaults have not been validated on a held-out calibration set.
+
+`scripts/fuse_progress.py` combines independently saved branch outputs. `scripts/run_progress_pipeline.py` computes both branches from one previously aligned-scene export and a saved Phase 5 checkpoint. `--allow-single-branch` must be set to return a degraded learned-only result. The building result keeps unavailable components in the denominator. This pipeline starts after alignment and does not execute perception or registration.

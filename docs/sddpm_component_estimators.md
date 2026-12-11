@@ -1,0 +1,5 @@
+# SD-DPM component estimators
+
+The existing constant-section linear estimator accepts a user-declared unit growth axis and an explicit observed-frontier assumption. It checks a validated reference volume against a rectangular bounding prism, then uses a high quantile of matched point projection to produce an assumption-dependent estimate. It supports a rectangular column or beam under continuous linear growth along the supplied axis. The same restricted linear model may be applied to rectangular walls or slabs, but it does not establish general planar construction, openings or disconnected regions.
+
+`yolo_pro3d.sddpm.decomposition.decompose_box` partitions verified rectangular prisms into linear segments or planar cells with reference-volume weights. `surface_evidence` records unique-point support per region. All such regions currently remain `UNKNOWN` for solid construction because surface samples alone do not establish full-thickness occupancy. Openings, complex geometry and invalid mesh volumes are unsupported. No separate wall or slab material-volume estimator is claimed complete.

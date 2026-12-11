@@ -1,0 +1,5 @@
+channels: [32, 64, 128, 256]
+depths: [2, 2, 2]
+block_type: residual
+neck_mode: fpn_pan
+neck_channels: 128

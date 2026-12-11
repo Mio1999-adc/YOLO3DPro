@@ -1,0 +1,9 @@
+# Phase 4 alignment
+
+`yolo_pro3d.registration.align(data, config)` estimates a rigid pose from CAD to observation, `p_obs = R p_cad + t`. Metric `RigidTransform` records validate the frames and proper rotation. CAD component dimensions are preserved. An explicit user, sensor or metadata initialization may be supplied with provenance. The CLI does not pass manifest supervision transforms to autonomous registration.
+
+The search generates proper signed prism-axis permutations and bounded structural hypotheses from three compatible component centers. Pairwise distances are used as a loose structural filter. Partial observations can displace their centers, so these are approximate initial anchors. Hungarian assignment allows unmatched observations. A widened provisional distance threshold permits refinement, while final matches use the configured physical threshold. Refinement uses component-normalized trimmed nearest-neighbor SVD. Reference-to-observation coverage is separate from observation-to-reference fit and is not a progress estimate.
+
+The search and verification remain experimental. Current autonomous results are never labeled `SUCCESS`. An exact synthetic full-pose case passes, but held-out partial cases retain significant pose error. Symmetry, false positives, realistic noise and complete leakage prevention still require correctness validation. `scripts/validate_alignment.py` deliberately returns nonzero while mandatory gates remain open.
+
+For controlled downstream work, `aligned_scene.controlled_alignment` uses an explicitly supplied known pose and correspondence map and marks oracle provenance. `scripts/align_geometry.py` accepts `--controlled-transform` and `--controlled-correspondences` only with `--input-mode controlled_geometry`. Omit both to run autonomous estimation. Both modes use the versioned JSON/NPZ interface documented in `phase5_interface.md` and `phase6_interface.md`.

@@ -1,0 +1,9 @@
+num_classes: 3
+semantic_classes: 3
+channels: [8, 12, 16, 24]
+depths: [1, 1, 1]
+block_type: residual
+neck_mode: fpn_pan
+neck_channels: 8
+head_width: 12
+embedding_dim: 16

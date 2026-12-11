@@ -1,0 +1,11 @@
+# Two named components with one triangle each.
+o slab
+v 0 0 0
+v 2 0 0
+v 0 2 0
+f 1 2 3
+o column
+v 1 1 0
+v 1 1 3
+v 2 1 0
+f 4 5 6

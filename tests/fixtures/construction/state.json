@@ -1,0 +1,55 @@
+{
+  "description": "Synthetic construction state and independent observation visibility",
+  "components": [
+    {
+      "id": "complete",
+      "progress": 1.0,
+      "visibility": 1.0,
+      "class_id": 1
+    },
+    {
+      "id": "partial",
+      "progress": 0.5,
+      "visibility": 0.5,
+      "class_id": 2
+    },
+    {
+      "id": "unbuilt",
+      "progress": 0.0,
+      "visibility": 0.0,
+      "class_id": 1
+    },
+    {
+      "id": "occluded",
+      "progress": 1.0,
+      "visibility": 0.0,
+      "class_id": 2
+    }
+  ],
+  "scan_to_cad_ground_truth": [
+    [
+      1,
+      0,
+      0,
+      -10
+    ],
+    [
+      0,
+      1,
+      0,
+      -20
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}

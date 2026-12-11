@@ -1,0 +1,22 @@
+preprocessing:
+  convert_to_metres: true
+  remove_duplicates: true
+  outlier_std_ratio: null
+  downsample_size: null
+  neighbors: 16
+  estimate_normals: false
+  estimate_density: false
+  features: [bounds, centroid, extents, covariance, pca]
+  seed: 0
+  model_origin: [0.0, 0.0, 0.0]
+
+voxelization:
+  size: 0.25
+  origin: [0.0, 0.0, 0.0]
+  bounds: null
+  include_density: false
+
+annotations:
+  class_ids: {}
+  ignore_label: -1
+  vote_tie: smallest

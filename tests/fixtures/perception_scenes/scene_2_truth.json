@@ -1,0 +1,36 @@
+{
+  "mode": "controlled_oracle_ground_truth",
+  "scan_to_cad": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "component_ids": [
+    "beam_a",
+    "beam_b",
+    "column",
+    "occluded"
+  ],
+  "occluded_component": "occluded"
+}

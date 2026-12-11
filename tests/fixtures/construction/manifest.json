@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "id": "labeled",
+      "cad": {
+        "path": "design.obj",
+        "frame": "cad",
+        "unit": "m"
+      },
+      "uav": {
+        "path": "scan.csv",
+        "frame": "scan",
+        "unit": "m"
+      },
+      "labels": {
+        "detections": [
+          {
+            "class_id": 1,
+            "center": [
+              10,
+              20,
+              0
+            ],
+            "size": [
+              1,
+              1,
+              1
+            ],
+            "component_id": "complete"
+          }
+        ],
+        "segmentation": {
+          "class_ids": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "instance_ids": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "progress": [
+          {
+            "component_id": "complete",
+            "fraction": 1.0
+          },
+          {
+            "component_id": "partial",
+            "fraction": 0.5
+          },
+          {
+            "component_id": "unbuilt",
+            "fraction": 0.0
+          },
+          {
+            "component_id": "occluded",
+            "fraction": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "unlabeled",
+      "cad": {
+        "path": "design.obj",
+        "frame": "cad",
+        "unit": "m"
+      },
+      "uav": {
+        "path": "scan.csv",
+        "frame": "scan",
+        "unit": "m"
+      }
+    }
+  ]
+}

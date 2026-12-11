@@ -1,0 +1,19 @@
+# Phase 6 geometry prototype
+
+`yolo_pro3d.sddpm` consumes the versioned Phase 4 aligned-scene JSON/NPZ interchange. `CONTROLLED_ORACLE` requires oracle-assisted provenance. `AUTONOMOUS_ESTIMATED` requires autonomous provenance and returns `INVALID_ALIGNMENT` unless Phase 4 reports `SUCCESS`. Observation and reference coordinates share the observation frame in metres.
+
+The descriptor implementation uses cKDTree radius neighborhoods. The density is the number of other unique coordinates within the radius divided by the sphere volume. kNN fallback supplies spacing and covariance when the radius neighborhood is too small, while density remains radius-based. Covariance eigenvalues yield linearity, planarity and scattering, and the smallest eigenvector supplies an unoriented normal. Density and spacing are normalized by their positive per-cloud medians. These conventions are implementation choices because the exact manuscript was not found in the repository. Sample density does not measure material volume.
+
+Candidate matching uses a bounding-sphere broad phase and sampled-reference nearest-neighbor distance, with configurable density, spacing, shape and sign-invariant normal penalties. Zero descriptor weights provide ablations. Weights are engineering defaults, not optimized values. Selected and ambiguous point assignments and individual score contributions are serialized to NPZ. The current implementation does not use semantic labels. The optional in-memory `ReferenceCache` keys entries by reference sample contents, descriptor settings and frame conventions.
+
+Surface coverage counts unique reference surface samples near accepted points. It is explicitly labeled as surface coverage. The prototype does not infer volume completion from surface coverage. It validates reference mesh volume only for watertight meshes with a positive Trimesh volume. Unknown components remain in the denominator of the conservative volume bounds. The global estimate remains unavailable when any component completion is unknown.
+
+`scripts/infer_sddpm.py` emits JSON and NPZ. `scripts/evaluate_sddpm.py` evaluates only available global completion values against separate labels. `scripts/profile_sddpm.py` records a single CPU wall-clock measurement and process peak RSS. `scripts/validate_sddpm.py` runs unit tests and returns nonzero because required acceptance gates remain open.
+
+`scripts/baseline_obb_icp.py` provides an independent PCA-OBB initialization, point-to-point ICP and surface-voxel coverage diagnostic. Its coverage is not treated as volume progress. The official learned baselines, full workload suite, and unified benchmark remain unimplemented.
+
+## Constant-section completion prototype
+
+A caller may supply per-component JSON construction assumptions through `--construction-assumptions`. Each record contains an observation-frame unit `axis`, an explicit `frontier_visible` Boolean and `position_tolerance` in metres. The estimator supports axis-aligned continuous growth of a verified rectangular-prism component with constant cross-section, using the 99th percentile of matched points along the specified axis. The supplied direction establishes the origin at the negative end of the reference. When a frontier is not declared visible, the result provides a conditional lower bound and an upper bound of one. Unsupported geometry and insufficient matches abstain. The estimator does not infer these assumptions from supervision labels.
+
+Point estimates and their bounds depend on the supplied frontier and position-error assumptions. A small building pilot showed that the nominal bounds did not achieve reliable empirical coverage. The output status is `ASSUMPTION_BASED_ESTIMATE`, and the bounds are not validated confidence intervals. Do not treat this prototype as a generally reliable completion estimate.

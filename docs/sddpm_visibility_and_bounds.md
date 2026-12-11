@@ -1,0 +1,7 @@
+# Visibility and completion bounds
+
+Normal execution uses aligned point clouds and no sensor visibility evidence. A missing reference component is unknown, including when its true construction label happens to be zero. An assumption-dependent point estimate is separate from a physical completion interval. In the absence of a validated visibility or error model, the reported conservative component interval is `[0, 1]`; its width is one and it is uninformative. Earlier frontier-tolerance intervals are retained under `conditional_completion_bounds` for diagnostics and are not calibrated or guaranteed.
+
+The original test-building pilot produced 40 violations among 112 conditional component intervals. Thirty-nine true values exceeded the conditional upper bound and one fell below the lower bound. The declared visible-frontier and 5 cm error assumptions were not supported by the sampled observations. The conservative intervals cover all cases because they span the entire possible range. This coverage does not demonstrate useful uncertainty quantification.
+
+Global bounds use reference-volume weighting and retain all components in the denominator. The `unknown_volume_fraction` is the volume-weighted interval width. Overlapping procedural components use summed component quantities rather than geometric union volume. Sensor-aware free-space evidence, calibrated intervals, openings and non-monotonic growth remain open requirements.

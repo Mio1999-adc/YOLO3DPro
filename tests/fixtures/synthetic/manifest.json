@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "id": "synthetic-site-01",
+      "cad": {"path": "design.obj", "frame": "design-world", "unit": "m"},
+      "uav": {"path": "scan.csv", "frame": "survey-local", "unit": "m"},
+      "uav_to_cad": [
+        [1, 0, 0, -10],
+        [0, 1, 0, -20],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1]
+      ],
+      "labels": {
+        "detections": [
+          {"class_name": "slab", "center": [10.5, 20.5, 0], "size": [1, 1, 0.2], "component_id": "slab"}
+        ],
+        "segmentation": {"class_ids": [1, 1, 0]},
+        "progress": [{"component_id": "slab", "fraction": 0.5}]
+      }
+    }
+  ]
+}
