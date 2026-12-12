@@ -20,7 +20,7 @@ anchors_xyz = level.metric_centers()
 original_points = output.point_features(sample_index=0)
 ```
 
-`FeatureLevel.tensor.indices` uses `[batch, z, y, x]`, `features` uses `[active, channels]`, `spatial_shape` is ZYX and `stride` is relative to input voxels. `metric_centers()` returns XYZ nominal receptive-field anchors in each sample's model frame, preserving tensor row order. Pair rows with `indices[:, 0]` and `grids[batch].frame`. The method requires metre units. `effective_spacing` returns voxel-size times stride per sample. For kernel 3, padding 1, dilation 1 and stride 2, the nominal input index of output q is 2q per stage. Input origins and signed-index offsets remain in `grids`.
+`FeatureLevel.tensor.indices` uses `[batch, z, y, x]`, `features` uses `[active, channels]`, `spatial_shape` is ZYX and `stride` is relative to input voxels. `metric_centers()` returns XYZ nominal receptive-field anchors in each sample's model frame, preserving tensor row order. Pair rows with `indices[:, 0]` and `grids[batch].frame`. The method accepts metre or explicitly normalized units and returns coordinates in that declared unit. `effective_spacing` returns voxel-size times stride per sample. For kernel 3, padding 1, dilation 1 and stride 2, the nominal input index of output q is 2q per stage. Input origins and signed-index offsets remain in `grids`.
 
 `point_features()` uses the original point-to-processed and processed-point-to-voxel mappings, matching input coordinates to F0 by full batch-aware coordinates. It returns original-point-order features and a boolean validity mask. Removed, duplicate or downsampled rows and missing F0 coordinates are zero-filled and marked invalid. They must be excluded from losses and metrics.
 

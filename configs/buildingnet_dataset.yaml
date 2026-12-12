@@ -1,0 +1,7 @@
+preprocessing:
+  convert_to_metres: false
+  remove_duplicates: true
+voxelization:
+  size: 0.02
+annotations:
+  ignore_label: -1

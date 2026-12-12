@@ -149,6 +149,9 @@ def _progress(value, component_ids):
 
 
 def _load_sample(record, sample_id, root, allow_nonfinite_xyz):
+    detection_complete = record.get("detection_complete", True)
+    if type(detection_complete) is not bool:
+        raise ValueError("detection_complete must be boolean")
     cad_record = _mapping(record.get("cad"), "cad")
     uav_record = _mapping(record.get("uav"), "uav")
     cad_frame = _frame(cad_record, "cad")
@@ -168,7 +171,7 @@ def _load_sample(record, sample_id, root, allow_nonfinite_xyz):
 
     labels = record.get("labels")
     if labels is None:
-        return PairedSample(sample_id, cad, uav, transform)
+        return PairedSample(sample_id, cad, uav, transform, detection_complete=detection_complete)
     labels = _mapping(labels, "labels")
     unknown = labels.keys() - {"detections", "segmentation", "progress"}
     if unknown:
@@ -185,6 +188,7 @@ def _load_sample(record, sample_id, root, allow_nonfinite_xyz):
         detections=_detections(detections, component_ids, cad_frame, uav_frame) if detections is not None else None,
         segmentation=_segmentation(segmentation, len(uav.xyz)) if segmentation is not None else None,
         progress=_progress(progress, component_ids) if progress is not None else None,
+        detection_complete=detection_complete,
     )
 
 

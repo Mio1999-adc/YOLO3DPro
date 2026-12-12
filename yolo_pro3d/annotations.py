@@ -73,6 +73,7 @@ class TrainingTargets:
     progress_valid: NDArray[np.bool_]
     cad_components: tuple[CADComponent, ...]
     model_frame: CoordinateFrame
+    detection_complete: bool = True
 
 
 def _prepare_box(box, sample, cloud, config):
@@ -208,5 +209,5 @@ def prepare_targets(
         ids, (ids != config.ignore_label) & model_frame, model_frame,
         _segmentation_targets(sample.segmentation, cloud, voxels, config), progress,
         np.asarray([entry is not None and not entry.missing for entry in progress], dtype=bool),
-        components, cloud.coordinates.model,
+        components, cloud.coordinates.model, sample.detection_complete,
     )

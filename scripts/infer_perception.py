@@ -11,11 +11,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--dataset-config", type=Path)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--dataset-root", type=Path)
     parser.add_argument("--device", required=True)
     parser.add_argument("--confidence-threshold", type=float, default=.5)
     parser.add_argument("--nms-threshold", type=float, default=.25)
+    parser.add_argument("--grouping-radius", type=float, default=.5)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     if args.output_dir.exists():
@@ -23,10 +25,11 @@ def main():
     import numpy as np
     import torch
     from yolo_pro3d.manifest import read_manifest
-    from yolo_pro3d.pipeline import prepare_sample
+    from yolo_pro3d.pipeline import prepare_sample, read_dataset_config, DatasetConfig
     from yolo_pro3d.models.dataset import collate_inference
     from yolo_pro3d.perception.model import YOLOPro3DPerception
     from yolo_pro3d.perception.postprocess import decode_scene
+    from yolo_pro3d.perception.checkpoint import validate_geometry_protocol
     device = torch.device(args.device)
     if device.type == "cuda":
         torch.cuda.set_device(device)
@@ -35,13 +38,15 @@ def main():
     model.load_state_dict(checkpoint["model"])
     model.eval()
     args.output_dir.mkdir(parents=True)
+    dataset_config = read_dataset_config(args.dataset_config) if args.dataset_config else DatasetConfig()
     for index, sample in enumerate(read_manifest(args.manifest, args.dataset_root)):
-        prepared = prepare_sample(sample)
+        prepared = prepare_sample(sample, dataset_config)
+        validate_geometry_protocol(checkpoint, prepared)
         inputs = collate_inference([prepared.inference_inputs()])
         with torch.no_grad():
             prediction = model(inputs)
             scene = decode_scene(prediction, confidence_threshold=args.confidence_threshold,
-                                 nms_threshold=args.nms_threshold)
+                                 nms_threshold=args.nms_threshold, grouping_radius=args.grouping_radius)
         objects = []
         arrays = {"semantic": scene.semantic_classes[0], "instances": scene.instance_ids[0],
                   "original_point_indices": prediction.points[0].original_indices.cpu().numpy()}

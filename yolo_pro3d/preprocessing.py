@@ -142,10 +142,14 @@ class ProcessedCAD:
 
 
 def working_frame(frame, config):
+    if frame.unit == CoordinateUnit.NORMALIZED:
+        return frame
     return CoordinateFrame(frame.name, CoordinateUnit.METRE) if config.convert_to_metres else frame
 
 
 def scale_for(frame, config):
+    if frame.unit == CoordinateUnit.NORMALIZED:
+        return 1.0
     return METRES_PER_UNIT[frame.unit] if config.convert_to_metres else 1.0
 
 

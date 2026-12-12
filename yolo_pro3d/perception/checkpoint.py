@@ -14,3 +14,12 @@ def validate_checkpoint(checkpoint, config, feature_names):
     orientation = checkpoint.get("orientation", "rotation_6d_first_two_columns")
     if orientation != "rotation_6d_first_two_columns":
         raise ValueError("checkpoint orientation representation is incompatible")
+
+
+def validate_geometry_protocol(checkpoint, sample):
+    protocol = checkpoint.get('geometry_protocol')
+    if protocol is None:
+        return
+    actual = {'unit': sample.cloud.coordinates.model.unit.value, 'voxel_size': sample.voxels.grid.size}
+    if protocol != actual:
+        raise ValueError(f'checkpoint geometry protocol {protocol} does not match input {actual}')

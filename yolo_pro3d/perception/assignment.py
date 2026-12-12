@@ -45,7 +45,8 @@ def assign_targets(levels, targets, num_classes, *, max_positive=4, fallback_dis
         batch_mask = indices[:, 0] == batch_index
         if target.detections is None:
             continue
-        classes[batch_mask] = -1
+        if getattr(target, 'detection_complete', True):
+            classes[batch_mask] = -1
         if any(not target.detection_valid[i] for i in range(len(target.detections))):
             # Unlocatable/unknown objects make negative labels unsafe in this sample.
             classes[batch_mask] = -2

@@ -21,7 +21,7 @@ class FeatureLevel:
         return self.tensor.features.shape[1]
 
     def metric_centers(self):
-        """Nominal receptive-field centers in each sample's model frame.
+        """Nominal receptive-field centers in metre or normalized model frames.
 
         Each 3x3 stride-2 padding-1 convolution centers output q on input 2q.
         This is a receptive-field anchor, not a unique contributing input point.
@@ -32,8 +32,8 @@ class FeatureLevel:
             raise ValueError("invalid feature stride or batch indices")
         centers = torch.empty((len(indices), 3), dtype=torch.float64, device=indices.device)
         for index, grid in enumerate(self.grids):
-            if grid.frame is None or grid.frame.unit != CoordinateUnit.METRE:
-                raise ValueError("metric coordinates require a known metre model frame")
+            if grid.frame is None or grid.frame.unit not in (CoordinateUnit.METRE, CoordinateUnit.NORMALIZED):
+                raise ValueError("feature coordinates require a known metre or normalized model frame")
             mask = indices[:, 0] == index
             xyz = indices[mask, 1:].flip(1).to(torch.float64) * self.stride
             offset = torch.as_tensor(np.asarray(grid.index_offset_xyz).copy(), device=indices.device)

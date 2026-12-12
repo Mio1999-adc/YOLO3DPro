@@ -14,6 +14,7 @@ from .geometry import finite_array, validate_matrix
 
 
 class CoordinateUnit(str, Enum):
+    NORMALIZED = "normalized"
     METRE = "m"
     CENTIMETRE = "cm"
     MILLIMETRE = "mm"
@@ -143,3 +144,4 @@ class PairedSample:
     detections: tuple[Detection3D, ...] | None = None
     segmentation: Segmentation3D | None = None
     progress: tuple[ComponentProgress, ...] | None = None
+    detection_complete: bool = True
