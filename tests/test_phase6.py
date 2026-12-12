@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,7 +55,12 @@ class DescriptorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'scene'
             write_aligned_scene(path, data, result)
+            metadata_path = path.with_suffix('.json')
+            metadata = json.loads(metadata_path.read_text())
+            metadata['references'][0]['semantic_class'] = 'column'
+            metadata_path.write_text(json.dumps(metadata))
             result, arrays = estimate_scene(path, 'CONTROLLED_ORACLE')
+            self.assertEqual(result['alignment_mode'], 'CONTROLLED_ORACLE')
             cached, _ = estimate_scene(path, 'CONTROLLED_ORACLE', cache=ReferenceCache())
             self.assertEqual(result, cached)
             self.assertEqual(result['status'], 'COVERAGE_ONLY')

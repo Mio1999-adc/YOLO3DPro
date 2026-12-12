@@ -209,8 +209,8 @@ def estimate_scene(path, mode, config=MatchingConfig(), cache=None, construction
         category = ref['meta'].get('semantic_class')
         if alignment_valid and category in ('column', 'beam', 'wall', 'slab'):
             try:
-                mode = 'linear' if category in ('column', 'beam') else 'planar'
-                regions = decompose_box(ref['meta']['aligned_prism'], ref['volume'], mode=mode)
+                decomposition_mode = 'linear' if category in ('column', 'beam') else 'planar'
+                regions = decompose_box(ref['meta']['aligned_prism'], ref['volume'], mode=decomposition_mode)
                 component['region_evidence'] = surface_evidence(regions, selected)
             except ValueError:
                 component['region_evidence'] = {'status': 'UNSUPPORTED_GEOMETRY'}

@@ -2,11 +2,21 @@
 
 ## BuildingNet
 
-The official project describes 2,000 building models with exterior semantic parts. The official release requests an access form. Samples have not been acquired or inspected in this repository, and dataset license terms, units, mesh instance extraction and valid component volumes remain unverified for a downloaded release. No adapter is claimed operational. [BuildingNet project](https://buildingnet.org/), [official repository](https://github.com/buildingnet/buildingnet_dataset)
+The authorized BuildingNet v1 archives are present locally at `datasets/BuildingNet_v1/`. The release README and five actual point-cloud and annotation samples were inspected. All five downloaded archives and nested annotation archives were extracted with per-member ZIP CRC checks. The extracted release contains 1,849 OBJ models and 1,849 PLY point clouds. Metric units, license terms and reliable physical volumes remain unverified. [BuildingNet project](https://buildingnet.org/), [official repository](https://github.com/buildingnet/buildingnet_dataset)
 
 ## BIMNet
 
-A candidate openBIM scan-to-BIM release describes 25 real-world point clouds with paired IFC models. Its documentation describes refined semantic point clouds and IFC files. The supplied task does not identify the manuscript's exact BIMNet release, and no manuscript is available in the repository. The candidate has not been confirmed as the intended source. Construction-stage supervision, transforms, license terms and component-volume availability remain unverified for local use. No samples were downloaded and no BIMNet adapter is claimed operational. [BIMNet project](https://thucbims.github.io/bimnet.thucbims.github.io/), [data organization](https://github.com/LydJason/BIMNet/blob/main/data_organization.md)
+The current project strategy suspends BIMNet and uses LivingBIM instead. The previous BIMNet pilot is retained.
+
+## LivingBIM
+
+The official Zenodo v5 release contains nine archives and lists CC BY 4.0. The local full download is in progress and has not been fully checksum verified. Three members have been retrieved for exploratory inspection with ZIP CRC verification. See `livingbim_integration.md`. [Official release](https://zenodo.org/records/17934615)
+
+## BIMNet access reference
+
+The requested BIMNet release documents 25 real-world floor scans and paired as-built IFC models. Its authors require Matterport3D access first, followed by a BIMNet access request including the signed form and Matterport3D approval. The source point clouds remain subject to Matterport3D terms, and the authors describe part of BIMNet as MIT licensed. The repository license does not establish permission to redistribute the source scans. Do not submit an access request or redistribute assets on another person's behalf without their authorization. No release samples have been acquired or inspected. [Official download and license](https://github.com/LydJason/BIMNet), [Matterport3D terms](https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf), [data organization](https://github.com/LydJason/BIMNet/blob/main/data_organization.md)
+
+The repository now includes a preliminary converter for the published seven-column BIMNet point format and explicit OBJ component files. It has passed generated-fixture tests only. Its assumptions must be checked against authorized release samples before use in research. See `bimnet_integration.md`.
 
 ## External baselines
 

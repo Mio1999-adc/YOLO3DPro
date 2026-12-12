@@ -17,7 +17,7 @@ rsync -av \
   --exclude='*.pem' \
   --exclude='*.key' \
   --exclude='data/' \
-  --exclude='datasets/' \
+  --exclude='/datasets/' \
   --exclude='outputs/' \
   --exclude='/notebooks/working/' \
   --exclude='/notebooks/outputs/' \
